@@ -1,9 +1,3 @@
-
-
-
-
-
-
 const getExcludeURLFromBox = () => {
     const excludeURLel = [...document.querySelectorAll(".exclude-url-container .exclude-url-item .url")]
     return excludeURLel.map(el => el.textContent).join("|")
@@ -41,7 +35,7 @@ const addNewExcludeUrl = () => {
 
 const save = () => {
     const excludeURL = getExcludeURLFromBox()
-    
+
     const optionsValue = {
         hideNoExif: document.getElementById('hide-no-exif').checked,
         compact: document.getElementById('compact').checked,
@@ -59,8 +53,6 @@ const save = () => {
         minHeight: document.getElementById('max-height').value,
         excludeURL: excludeURL
     }
-    sendGA(optionsValue)
-    console.log(optionsValue)
 
     chrome.storage.sync.set(optionsValue, function () {
         var status = document.getElementById('save-btn');
@@ -69,21 +61,6 @@ const save = () => {
             status.innerHTML = 'Save';
         }, 1000);
     });
-}
-
-const sendGA = (options) => {
-    for (key in options) {
-        const valueList = options[key].toString().split("|")
-        valueList.forEach(value => {
-            ga('send', {
-                hitType: 'event',
-                eventCategory: key,
-                eventAction: value
-            });
-        })
-
-    }
-
 }
 
 restore = async () => {
@@ -98,7 +75,7 @@ restore = async () => {
         const shutterSpeed = ('cameraValueList' in result)  ? result.cameraValueList.includes("ShutterSpeed") : true
         const iso = ('cameraValueList' in result)  ? result.cameraValueList.includes("ISO") : true
         const datetime = ('dateValueList' in result)  ? result.dateValueList.includes("DateTime") : true
-        const excludeSite = ('excludeSite' in result) ? result.excludeSite.join("|") : "facebook.com|twitter.com" 
+        const excludeSite = ('excludeSite' in result) ? result.excludeSite.join("|") : "facebook.com|twitter.com"
         const minWidth = ('minWidth' in result)  ? result.minWidth : 300;
         const minHeight = ('minHeight' in result)  ? result.minHeight : 300;
 
@@ -119,7 +96,6 @@ restore = async () => {
             minHeight: minHeight,
             excludeURL: excludeSite
         }, function (items) {
-            console.log(items)
             document.getElementById('hide-no-exif').checked = items.hideNoExif
             document.getElementById('compact').checked = items.compact
             document.getElementById('top').checked = items.top
@@ -137,29 +113,8 @@ restore = async () => {
             buildExcludeURLFromString(items.excludeURL)
         });
     })
-    
-}
-
-const sendDonateGA = () => {
-    ga('send', {
-        hitType: 'event',
-        eventCategory: "Donate"
-    });
 }
 
 document.getElementById("save-btn").addEventListener("click", save);
 document.getElementById("add-exclude-url").addEventListener("click", addNewExcludeUrl);
-document.getElementById("donate-form").addEventListener("click", sendDonateGA);
 restore();
-
-(function (i, s, o, g, r, a, m) {
-    i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-        (i[r].q = i[r].q || []).push(arguments)
-    }, i[r].l = 1 * new Date(); a = s.createElement(o),
-        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-})(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga'); // Note: https protocol here
-
-ga('create', 'UA-73545772-6', 'auto'); // Enter your GA identifier
-ga('set', 'checkProtocolTask', function () { }); // Removes failing protocol check. @see: http://stackoverflow.com/a/22152353/1958200
-ga('require', 'displayfeatures');
-ga('send', 'pageview', '/options.html'); // Specify the virtual path
