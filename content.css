@@ -1,0 +1,273 @@
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Light.ttf");
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Bold.ttf");
+  font-weight: 600;
+}
+
+.exif-overlay-wrapper {
+  /* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+    */
+  /* HTML5 display-role reset for older browsers */
+  position: absolute;
+  z-index: 999999999;
+  color: white;
+  pointer-events: none;
+}
+
+.exif-overlay-wrapper html,
+.exif-overlay-wrapper body,
+.exif-overlay-wrapper div,
+.exif-overlay-wrapper span,
+.exif-overlay-wrapper applet,
+.exif-overlay-wrapper object,
+.exif-overlay-wrapper iframe,
+.exif-overlay-wrapper h1,
+.exif-overlay-wrapper h2,
+.exif-overlay-wrapper h3,
+.exif-overlay-wrapper h4,
+.exif-overlay-wrapper h5,
+.exif-overlay-wrapper h6,
+.exif-overlay-wrapper p,
+.exif-overlay-wrapper blockquote,
+.exif-overlay-wrapper pre,
+.exif-overlay-wrapper a,
+.exif-overlay-wrapper abbr,
+.exif-overlay-wrapper acronym,
+.exif-overlay-wrapper address,
+.exif-overlay-wrapper big,
+.exif-overlay-wrapper cite,
+.exif-overlay-wrapper code,
+.exif-overlay-wrapper del,
+.exif-overlay-wrapper dfn,
+.exif-overlay-wrapper em,
+.exif-overlay-wrapper img,
+.exif-overlay-wrapper ins,
+.exif-overlay-wrapper kbd,
+.exif-overlay-wrapper q,
+.exif-overlay-wrapper s,
+.exif-overlay-wrapper samp,
+.exif-overlay-wrapper small,
+.exif-overlay-wrapper strike,
+.exif-overlay-wrapper strong,
+.exif-overlay-wrapper sub,
+.exif-overlay-wrapper sup,
+.exif-overlay-wrapper tt,
+.exif-overlay-wrapper var,
+.exif-overlay-wrapper b,
+.exif-overlay-wrapper u,
+.exif-overlay-wrapper i,
+.exif-overlay-wrapper center,
+.exif-overlay-wrapper dl,
+.exif-overlay-wrapper dt,
+.exif-overlay-wrapper dd,
+.exif-overlay-wrapper ol,
+.exif-overlay-wrapper ul,
+.exif-overlay-wrapper li,
+.exif-overlay-wrapper fieldset,
+.exif-overlay-wrapper form,
+.exif-overlay-wrapper label,
+.exif-overlay-wrapper legend,
+.exif-overlay-wrapper table,
+.exif-overlay-wrapper caption,
+.exif-overlay-wrapper tbody,
+.exif-overlay-wrapper tfoot,
+.exif-overlay-wrapper thead,
+.exif-overlay-wrapper tr,
+.exif-overlay-wrapper th,
+.exif-overlay-wrapper td,
+.exif-overlay-wrapper article,
+.exif-overlay-wrapper aside,
+.exif-overlay-wrapper canvas,
+.exif-overlay-wrapper details,
+.exif-overlay-wrapper embed,
+.exif-overlay-wrapper figure,
+.exif-overlay-wrapper figcaption,
+.exif-overlay-wrapper footer,
+.exif-overlay-wrapper header,
+.exif-overlay-wrapper hgroup,
+.exif-overlay-wrapper menu,
+.exif-overlay-wrapper nav,
+.exif-overlay-wrapper output,
+.exif-overlay-wrapper ruby,
+.exif-overlay-wrapper section,
+.exif-overlay-wrapper summary,
+.exif-overlay-wrapper time,
+.exif-overlay-wrapper mark,
+.exif-overlay-wrapper audio,
+.exif-overlay-wrapper video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+.exif-overlay-wrapper article,
+.exif-overlay-wrapper aside,
+.exif-overlay-wrapper details,
+.exif-overlay-wrapper figcaption,
+.exif-overlay-wrapper figure,
+.exif-overlay-wrapper footer,
+.exif-overlay-wrapper header,
+.exif-overlay-wrapper hgroup,
+.exif-overlay-wrapper menu,
+.exif-overlay-wrapper nav,
+.exif-overlay-wrapper section {
+  display: block;
+}
+
+.exif-overlay-wrapper body {
+  line-height: 1;
+}
+
+.exif-overlay-wrapper ol,
+.exif-overlay-wrapper ul {
+  list-style: none;
+}
+
+.exif-overlay-wrapper blockquote,
+.exif-overlay-wrapper q {
+  quotes: none;
+}
+
+.exif-overlay-wrapper blockquote:before,
+.exif-overlay-wrapper blockquote:after,
+.exif-overlay-wrapper q:before,
+.exif-overlay-wrapper q:after {
+  content: "";
+  content: none;
+}
+
+.exif-overlay-wrapper table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.exif-overlay-wrapper .exif-content-container {
+  pointer-events: auto;
+  font-family: "OpenSans", sans-serif;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  position: absolute;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-top {
+  top: 0;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-bottom {
+  bottom: 0;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-no-info {
+  max-width: 100%;
+  width: auto;
+}
+
+.exif-overlay-wrapper .exif-content-container a {
+  color: #ffeb3b;
+}
+
+.exif-overlay-wrapper .exif-content-container .exif-mode-text {
+  padding: 0 6px;
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 3px;
+  font-size: 10px;
+  -webkit-box-shadow: inset 0px 0px 0px 1.75px #fff;
+          box-shadow: inset 0px 0px 0px 1.75px #fff;
+  margin: 0 0.1rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.exif-overlay-wrapper .exif-content-container .exif-mode-text .exif-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-normal-view {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-normal-view .exif-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-normal-view .exif-body {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-size: 0.75rem;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-normal-view .exif-body .exif-item {
+  margin-right: 0.25rem;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-compact-view {
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-compact-view .exif-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-right: 1px solid white;
+  margin-right: 0.25rem;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-compact-view .exif-title .exif-item {
+  margin-right: 0.25rem;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-compact-view .exif-body {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-size: 0.75rem;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+
+.exif-overlay-wrapper .exif-content-container.exif-compact-view .exif-body .exif-item {
+  margin-right: 0.25rem;
+}
+/*# sourceMappingURL=content.css.map */

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>EXIF Quick View - Options</title>
+  <link rel="stylesheet" href="options.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <div class="container">
+    <h1>EXIF QuickView Options</h1>
+    <hr />
+    <div class="option-group">
+      <h3 class="option-header">View option</h3>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="hide-no-exif">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Hide when no EXIF data found</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="compact">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Compact mode</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="top">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Display at top of image</span>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <h3 class="option-header">EXIF option</h3>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="make">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Manufacturer</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="model">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Model</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="focal-length">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Focal length</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="shutter-speed">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Shutter speed</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="aperture">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Aperture</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="iso">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">ISO</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="mode">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Mode</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="datetime">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">Date/Time</span>
+      </div>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="gps">
+          <span class="slider round"></span>
+        </label>
+        <span class="switch-label">GPS Location</span>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <h3 class="option-header">Exclude URL</h3>
+      <div class="exclude-url-container" id="exclude-url">
+      </div>
+
+      <div class="add-input-container">
+        <input type="text" id="exclude-url-input">
+        <button id="add-exclude-url">ADD</button>
+      </div>
+
+    </div>
+
+    <div class="option-group">
+      <h3 class="option-header">Minimum image size</h3>
+      <div class="input-group">
+        <label for="min-width">Width</label>
+        <div class="input-container">
+          <input type="text" id="min-width">
+          <div class="post-element">px</div>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="max-width">Height</label>
+        <div class="input-container">
+          <input type="text" id="max-height">
+          <div class="post-element">px</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="option-group">
+      <button type="submit" id="save-btn">Save</button>
+    </div>
+
+    <div class="contact-container">
+      <p>Contact me via email: <a href="mailto:kayasit.rugtepa@gmail.com">kayasit.rugtepa@gmail.com</a></p>
+      <p>Thank you for using this extension. This extension is totally free and I'm doing it as a hobby.<br>
+        "Just in case" you would like to support what I'm doing, just click the link below 😍.</p>
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" id="donate-form">
+        <input type="hidden" name="cmd" value="_s-xclick" />
+        <input type="hidden" name="hosted_button_id" value="RWUG5Y2C3XUDU" />
+        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" name="submit"
+          title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+        <img alt="" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+      </form>
+    </div>
+
+
+  </div>
+
+
+
+
+
+  <script src="options.js"></script>
+
+</body>
+
+</html>

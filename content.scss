@@ -1,0 +1,232 @@
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Light.ttf") /* ... */;
+  font-weight: 200;
+}
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Regular.ttf") /* ... */;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "OpenSans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/OpenSans-Bold.ttf") /* ... */;
+  font-weight: 600;
+}
+
+.exif-overlay-wrapper {
+  /* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+    */
+
+  html,
+  body,
+  div,
+  span,
+  applet,
+  object,
+  iframe,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote,
+  pre,
+  a,
+  abbr,
+  acronym,
+  address,
+  big,
+  cite,
+  code,
+  del,
+  dfn,
+  em,
+  img,
+  ins,
+  kbd,
+  q,
+  s,
+  samp,
+  small,
+  strike,
+  strong,
+  sub,
+  sup,
+  tt,
+  var,
+  b,
+  u,
+  i,
+  center,
+  dl,
+  dt,
+  dd,
+  ol,
+  ul,
+  li,
+  fieldset,
+  form,
+  label,
+  legend,
+  table,
+  caption,
+  tbody,
+  tfoot,
+  thead,
+  tr,
+  th,
+  td,
+  article,
+  aside,
+  canvas,
+  details,
+  embed,
+  figure,
+  figcaption,
+  footer,
+  header,
+  hgroup,
+  menu,
+  nav,
+  output,
+  ruby,
+  section,
+  summary,
+  time,
+  mark,
+  audio,
+  video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+  }
+  /* HTML5 display-role reset for older browsers */
+  article,
+  aside,
+  details,
+  figcaption,
+  figure,
+  footer,
+  header,
+  hgroup,
+  menu,
+  nav,
+  section {
+    display: block;
+  }
+  body {
+    line-height: 1;
+  }
+  ol,
+  ul {
+    list-style: none;
+  }
+  blockquote,
+  q {
+    quotes: none;
+  }
+  blockquote:before,
+  blockquote:after,
+  q:before,
+  q:after {
+    content: "";
+    content: none;
+  }
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  position: absolute;
+  z-index: 999999999;
+  color: white;
+  pointer-events: none;
+  .exif-content-container {
+    pointer-events: auto;
+    font-family: "OpenSans", sans-serif;
+    flex-wrap: wrap;
+    position: absolute;
+    width: 100%;
+    padding: 0.3rem 0.5rem;
+    display: flex;
+    box-sizing: border-box;
+    background-color: rgba(black, 0.5);
+
+    &.exif-top {
+      top: 0;
+    }
+    &.exif-bottom {
+      bottom: 0;
+    }
+    &.exif-no-info {
+      max-width: 100%;
+      width: auto;
+    }
+
+    a {
+      color: #ffeb3b;
+    }
+    .exif-mode-text {
+      padding: 0 6px;
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 3px;
+      font-size: 10px;
+      box-shadow: inset 0px 0px 0px 1.75px #fff;
+      margin: 0 0.1rem;
+      display: flex;
+      height: 100%;
+      align-items: center;
+      .exif-icon {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    &.exif-normal-view {
+      flex-direction: column;
+      .exif-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 2rem;
+      }
+      .exif-body {
+        display: flex;
+        font-size: 0.75rem;
+        flex-wrap: wrap;
+        .exif-item {
+          margin-right: 0.25rem;
+        }
+      }
+    }
+
+    &.exif-compact-view {
+      flex-direction: row;
+      .exif-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-right: 1px solid white;
+        margin-right: 0.25rem;
+        .exif-item {
+          margin-right: 0.25rem;
+        }
+      }
+      .exif-body {
+        display: flex;
+        font-size: 0.75rem;
+        flex-wrap: wrap;
+        .exif-item {
+          margin-right: 0.25rem;
+        }
+      }
+    }
+  }
+}
