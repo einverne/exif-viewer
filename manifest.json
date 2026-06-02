@@ -1,14 +1,23 @@
 {
-   "background": {
-      "persistent": false,
-      "scripts": [ "background.js" ]
+   "manifest_version": 3,
+   "name": "EXIF QuickView",
+   "short_name": "EXIF QuickView",
+   "version": "2.1.1",
+   "description": "Shows EXIF information on the image when the mouse is over!",
+   "icons": {
+      "16": "images/icon-16.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
    },
-   "browser_action": {
+   "action": {
       "default_icon": {
-         "128": "images/icon-128.png",
          "16": "images/icon-16.png",
-         "48": "images/icon-48.png"
+         "48": "images/icon-48.png",
+         "128": "images/icon-128.png"
       }
+   },
+   "background": {
+      "service_worker": "background.js"
    },
    "content_scripts": [ {
       "css": [ "content.css" ],
@@ -16,20 +25,13 @@
       "matches": [ "http://*/*", "https://*/*" ],
       "run_at": "document_end"
    } ],
-   "content_security_policy": "script-src 'self' https://www.google-analytics.com; object-src 'self'",
-   "description": "Shows EXIF information on the image when the mouse is over!",
-   "icons": {
-      "128": "images/icon-128.png",
-      "16": "images/icon-16.png",
-      "48": "images/icon-48.png"
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
    },
-   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl2iiVfUJHgbZGdpOtrIbxu0x8m5PynP95Xs0qy99DQgAQq9O62ug2tjOKCs2/VeOdpffAuIruGH1JpWdBRj98NX4kx8iZdMAy0kADL1nQnpNAuaRSVVurOzHaKQV4JX//abrJ22TfWdhWzs2ShmgjWTL0UK5EcbK7MqIwjXqYZ+bgBGWjVbTTAxzqsJY8RXd7gRO5snX7H8V35ATIz3oxiMfzO8yNE8AmVhl+R2tplCAkmT5J8Nynj4AvSKth1l4f/xA8XCQfogaWTc94/G05N2r7V8gqEPpjhU54XOnPyJT+XVZFUAkEg1mlpx/mF6JU7PRPUUI39arksuh1Fr/BwIDAQAB",
-   "manifest_version": 2,
-   "name": "EXIF QuickView",
    "options_page": "options.html",
    "permissions": [ "activeTab", "declarativeContent", "storage" ],
-   "short_name": "EXIF QuickView",
-   "update_url": "https://clients2.google.com/service/update2/crx",
-   "version": "2.1.1",
-   "web_accessible_resources": [ "fonts/*.*", "images/*.*" ]
+   "web_accessible_resources": [ {
+      "resources": [ "fonts/*.*", "images/*.*" ],
+      "matches": [ "http://*/*", "https://*/*" ]
+   } ]
 }
