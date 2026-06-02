@@ -149,13 +149,13 @@ class ExifDOMGenerator {
                 modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}">CA</div>`
                 break;
             case 'Action program':
-                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.extension.getURL('images/mode-action.svg')}" /></div>`
+                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.runtime.getURL('images/mode-action.svg')}" /></div>`
                 break;
             case 'Portrait mode':
-                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.extension.getURL('images/mode-portrait.svg')}" /></div>`
+                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.runtime.getURL('images/mode-portrait.svg')}" /></div>`
                 break;
             case 'Landscape mode':
-                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.extension.getURL('images/mode-landscape.svg')}" /></div>`
+                modeIcon = `<div class="exif-mode-text" title="${this.meta.ExposureProgram}"><img class="exif-icon" src="${chrome.runtime.getURL('images/mode-landscape.svg')}" /></div>`
                 break;
             default:
                 modeIcon = ``
